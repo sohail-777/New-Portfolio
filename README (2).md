@@ -40,6 +40,11 @@ I'm a software engineer specializing in full-stack development, with hands-on ex
 
 ## 🚀 Projects
 
+### [ClaimPilot AI](https://github.com/sohail-777/ClaimPilot-AI) — *Nov 2026*
+`React` `Node.js` `MySQL` `Gemini API` `Tailwind CSS` `LLM`
+
+AI-powered warranty and consumer-complaint platform that reads uploaded invoices and warranty cards and drafts complaint letters in English, Hindi and Telugu using Gemini, with schema-validated JSON output and 18+ REST APIs. Includes a 14-table MySQL database, JWT authentication, a backend-computed readiness score and 42 unit tests.
+
 ### [SkillSwap](https://github.com/sohail-777/SkillSwap) — *Jul 2026*
 `MongoDB` `Express.js` `React.js` `Node.js` `Framer Motion`
 
@@ -50,6 +55,11 @@ Full-stack MERN web application with a chat system, scheduling feature and 15+ R
 
 Full-stack event booking platform supporting event creation, seat allocation, booking and role-based authorization. Features 20+ REST APIs with JWT authentication, auto seat generation, CRUD operations and an admin analytics dashboard.
 
+### [SentiScope](https://github.com/sohail-777/SentiScope) — *May 2026*
+`Python` `FastAPI` `MySQL` `Scikit-learn` `REST APIs` `JWT` `Pytest`
+
+Full-stack AI-powered sentiment analysis platform with a machine learning pipeline for sentiment classification, confidence scoring and keyword extraction across single reviews, bulk text inputs and CSV/TXT files. 26 REST API endpoints cover authentication, analysis, batch processing and analytics, with JWT auth, role-based access control, input validation and rate limiting.
+
 ### [WordWeaver — Text to Image Generator](https://github.com/sohail-777/WordWeaver_AI_SAAS_Application) — *Jun 2025*
 `React.js` `Node.js` `MongoDB` `Tailwind CSS`
 
@@ -59,6 +69,19 @@ Full-stack MERN application that converts text prompts into AI-generated images.
 `Flask` `Python` `CSS` `JavaScript` `MySQL` `HuggingFace` `Machine Learning`
 
 Responsive AI-powered health tracking web application that analyzes patient symptom notes, with an integrated clinical diagnosis prediction model. Built and tested 8 APIs for prediction generation, data storage and retrieval.
+
+---
+
+## 🌐 Live Demos
+
+| Project | Live Link |
+|---|---|
+| ClaimPilot AI | [claimpilot-ai-ten.vercel.app](https://claimpilot-ai-ten.vercel.app/) |
+| SkillSwap | [skillswap-delta-umber.vercel.app](https://skillswap-delta-umber.vercel.app/) |
+| SEMS | [sems-smart-event-management-system-mu.vercel.app](https://sems-smart-event-management-system-mu.vercel.app/) |
+| SentiScope | [sentiscope-24wu.vercel.app](https://sentiscope-24wu.vercel.app/) |
+| WordWeaver | [wordweaveraisaasapplication.vercel.app](https://wordweaveraisaasapplication.vercel.app/) |
+| SymptTrack | [sympttrack-two.vercel.app](https://sympttrack-two.vercel.app/) |
 
 ---
 

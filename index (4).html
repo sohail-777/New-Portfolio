@@ -637,6 +637,73 @@ nav{
 }
 .edu-score{color:var(--accent);font-weight:600;}
 
+.project-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:4px;}
+.project-links .project-link{margin-top:0;}
+.project-link.live{color:var(--accent);}
+.project-link.live:hover{color:var(--text);}
+
+/* ---------- live demos ---------- */
+.demo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+}
+.demo-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:26px;
+  background:linear-gradient(160deg,var(--panel),var(--panel-soft));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:all 0.35s ease;
+}
+.demo-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(77,255,196,0.10),transparent 60%);
+  opacity:0;
+  transition:opacity 0.35s;
+  pointer-events:none;
+}
+.demo-card:hover::before{opacity:1;}
+.demo-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 24px 50px -22px rgba(77,255,196,0.28);
+}
+.demo-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.demo-status .pulse{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 2s infinite;
+}
+.demo-card h3{font-size:20px;}
+.demo-card p{margin:0;color:var(--text-dim);font-size:14px;flex-grow:1;}
+.demo-url{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--text-faint);
+  word-break:break-all;
+  padding:8px 12px;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.demo-card .btn{align-self:flex-start;padding:10px 18px;font-size:13px;}
+
 /* ---------- certificates ---------- */
 .cert-grid{
   display:grid;
@@ -785,6 +852,7 @@ footer{
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#demos">Live Demos</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#coding">Coding</a></li>
     </ul>
@@ -798,6 +866,7 @@ footer{
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#demos">Live Demos</a>
     <a href="#education">Education</a>
     <a href="#certificates">Certificates</a>
     <a href="#coding">Coding</a>
@@ -848,7 +917,7 @@ footer{
       <div class="stat-grid reveal">
         <div class="stat-card"><div class="stat-num">8.67</div><div class="stat-label">CGPA · B.Tech CSE</div></div>
         <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Internships completed</div></div>
-        <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Full-stack / AI projects</div></div>
+        <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Full-stack / AI projects</div></div>
         <div class="stat-card"><div class="stat-num">130+</div><div class="stat-label">LeetCode problems solved</div></div>
       </div>
     </div>
@@ -962,6 +1031,19 @@ footer{
     <div class="project-grid">
       <div class="project-card reveal">
         <div class="project-top">
+          <h3>ClaimPilot AI</h3>
+          <span class="project-date">Nov 2026</span>
+        </div>
+        <p>AI-powered warranty and consumer-complaint platform that reads uploaded invoices and warranty cards and drafts complaint letters in English, Hindi and Telugu using Gemini, with schema-validated JSON output and 18+ REST APIs. Backed by a 14-table MySQL database, JWT authentication, a backend-computed readiness score and 42 unit tests.</p>
+        <div class="tag-row"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Gemini API</span><span class="tag">Tailwind CSS</span><span class="tag">LLM</span></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/ClaimPilot-AI" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://claimpilot-ai-ten.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
           <h3>SkillSwap</h3>
           <span class="project-date">Jul 2026</span>
         </div>
@@ -969,7 +1051,10 @@ footer{
         <div class="tag-row">
           <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Framer Motion</span>
         </div>
-        <a class="project-link" href="https://github.com/sohail-777/SkillSwap" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/SkillSwap" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://skillswap-delta-umber.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
       </div>
 
       <div class="project-card reveal">
@@ -981,7 +1066,23 @@ footer{
         <div class="tag-row">
           <span class="tag">React.js</span><span class="tag">MySQL</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">HTML</span>
         </div>
-        <a class="project-link" href="https://github.com/sohail-777/SEMS---Smart-Event-Management-System" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/SEMS---Smart-Event-Management-System" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://sems-smart-event-management-system-mu.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <h3>SentiScope</h3>
+          <span class="project-date">May 2026</span>
+        </div>
+        <p>Full-stack AI-powered sentiment analysis platform with a machine learning pipeline for sentiment classification, confidence scoring and keyword extraction across single reviews, bulk text inputs and CSV/TXT files. Engineered 26 REST API endpoints for authentication, analysis, batch processing and analytics, with JWT auth, role-based access control, input validation, rate limiting and API testing.</p>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">Scikit-learn</span><span class="tag">REST APIs</span><span class="tag">JWT</span><span class="tag">Pytest</span></div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/SentiScope" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://sentiscope-24wu.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
       </div>
 
       <div class="project-card reveal">
@@ -993,7 +1094,10 @@ footer{
         <div class="tag-row">
           <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Tailwind CSS</span>
         </div>
-        <a class="project-link" href="https://github.com/sohail-777/WordWeaver_AI_SAAS_Application" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/WordWeaver_AI_SAAS_Application" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://wordweaveraisaasapplication.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
       </div>
 
       <div class="project-card reveal">
@@ -1005,15 +1109,69 @@ footer{
         <div class="tag-row">
           <span class="tag">Flask</span><span class="tag">Python</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">HuggingFace</span><span class="tag">Machine Learning</span>
         </div>
-        <a class="project-link" href="https://github.com/sohail-777/SymptTrack" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/sohail-777/SymptTrack" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+          <a class="project-link live" href="https://sympttrack-two.vercel.app/" target="_blank" rel="noopener">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
       </div>
 
     </div>
   </section>
 
+  <!-- LIVE DEMOS -->
+  <section class="section wrap" id="demos">
+    <div class="eyebrow reveal">05 / Live Demos</div>
+    <h2 class="section-title reveal">Try them live.</h2>
+    <p class="section-sub reveal">Every project is deployed on Vercel — open any of them and click around.</p>
+    <div class="demo-grid">
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>ClaimPilot AI</h3>
+        <p>Reads invoices and warranty cards, then drafts complaint letters in English, Hindi and Telugu.</p>
+        <div class="demo-url">claimpilot-ai-ten.vercel.app</div>
+        <a class="btn btn-primary" href="https://claimpilot-ai-ten.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>SkillSwap</h3>
+        <p>MERN skill-exchange app with chat, scheduling and real-time skill matching.</p>
+        <div class="demo-url">skillswap-delta-umber.vercel.app</div>
+        <a class="btn btn-primary" href="https://skillswap-delta-umber.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>SEMS</h3>
+        <p>Event booking with seat allocation, role-based access and an admin analytics dashboard.</p>
+        <div class="demo-url">sems-smart-event-management-system-mu.vercel.app</div>
+        <a class="btn btn-primary" href="https://sems-smart-event-management-system-mu.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>SentiScope</h3>
+        <p>Sentiment classification, confidence scores and keyword extraction for reviews, bulk text and files.</p>
+        <div class="demo-url">sentiscope-24wu.vercel.app</div>
+        <a class="btn btn-primary" href="https://sentiscope-24wu.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>WordWeaver</h3>
+        <p>Turn text prompts into AI-generated images.</p>
+        <div class="demo-url">wordweaveraisaasapplication.vercel.app</div>
+        <a class="btn btn-primary" href="https://wordweaveraisaasapplication.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+      <div class="demo-card reveal">
+        <span class="demo-status"><span class="pulse"></span>Live on Vercel</span>
+        <h3>SymptTrack</h3>
+        <p>AI-powered symptom tracking with a diagnosis prediction model.</p>
+        <div class="demo-url">sympttrack-two.vercel.app</div>
+        <a class="btn btn-primary" href="https://sympttrack-two.vercel.app/" target="_blank" rel="noopener">Open Live Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <!-- EDUCATION -->
   <section class="section wrap" id="education">
-    <div class="eyebrow reveal">05 / Education</div>
+    <div class="eyebrow reveal">06 / Education</div>
     <h2 class="section-title reveal">Academic background.</h2>
     <div class="edu-grid">
       <div class="edu-card reveal">
@@ -1033,7 +1191,7 @@ footer{
 
   <!-- CERTIFICATES -->
   <section class="section wrap" id="certificates">
-    <div class="eyebrow reveal">06 / Certificates</div>
+    <div class="eyebrow reveal">07 / Certificates</div>
     <h2 class="section-title reveal">Certifications &amp; recognition.</h2>
     <p class="section-sub reveal">Course completions, workshops and conference presentations.</p>
     <div class="cert-grid">
@@ -1066,7 +1224,7 @@ footer{
 
   <!-- CODING PROFILES -->
   <section class="section wrap" id="coding">
-    <div class="eyebrow reveal">07 / Coding Profiles</div>
+    <div class="eyebrow reveal">08 / Coding Profiles</div>
     <h2 class="section-title reveal">Competitive programming.</h2>
     <div class="code-grid">
       <div class="code-card reveal">
@@ -1094,7 +1252,7 @@ footer{
 
   <!-- CONTACT -->
   <section class="contact-section wrap" id="contact">
-    <div class="eyebrow reveal" style="justify-content:center;">08 / Contact</div>
+    <div class="eyebrow reveal" style="justify-content:center;">09 / Contact</div>
     <h2 class="reveal">Let's build something.</h2>
     <p class="reveal">Open to full-stack development and software engineering roles, internships and collaborations. Reach out — I usually reply within a day.</p>
     <div class="contact-buttons reveal">
@@ -1194,6 +1352,15 @@ function typeNext() {
   }
 }
 typeNext();
+
+// ---------- demo card spotlight ----------
+document.querySelectorAll('.demo-card').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
 
 // ---------- background circuit network canvas ----------
 const canvas = document.getElementById('bg-canvas');
